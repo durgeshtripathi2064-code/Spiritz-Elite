@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiritz Elite - Premium Liquor Delivery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #d4af37;
+            --accent-light: #f0e6c2;
+            --light: #f5f5f5;
+            --dark: #050505;
+            --success: #4caf50;
+            --text: rgba(255, 255, 255, 0.9);
+            --text-secondary: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(10, 10, 10, 0.9);
+            padding: 25px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 32px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent), #f8de7e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            color: var(--accent-light);
+        }
+
+        nav a.active {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: var(--dark);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 120px;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1600788886242-5c96aabe3757?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            margin-bottom: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4));
+        }
+
+        .hero-content {
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 64px;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .search-bar {
+            display: flex;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 16px;
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .search-bar button {
+            background-color: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 0 35px;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-bar button:hover {
+            background-color: var(--accent-light);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            display: inline-block;
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            color: var(--text-secondary);
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background-color: var(--secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .category-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+
+        .category-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .category-info h3 {
+            margin-bottom: 12px;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        .category-info p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background-color: var(--secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            z-index: 1;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-img {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .add-to-cart {
+            background-color: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 14px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .wishlist {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 48px;
+            height: 48px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wishlist:hover {
+            color: #ff6b6b;
+            border-color: rgba(255, 107, 107, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--secondary);
+            border-radius: 12px;
+            padding: 50px;
+            margin-top: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .contact-info {
+            text-align: center;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--accent);
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        .contact-details i {
+            color: var(--accent);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--secondary);
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 25px;
+            background-color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .modal-header h3 {
+            font-size: 26px;
+            letter-spacing: 0.5px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-body {
+            padding: 30px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .cart-items {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-items th {
+            text-align: left;
+            padding: 15px;
+            background-color: var(--primary);
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .cart-items td {
+            padding: 20px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            vertical-align: middle;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-item-name {
+            font-weight: 500;
+            margin-left: 15px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+        }
+
+        .quantity-btn {
+            background-color: var(--primary);
+            color: var(--text);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            background-color: transparent;
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 0 8px;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .remove-item {
+            color: #ff6b6b;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-size: 18px;
+        }
+
+        .remove-item:hover {
+            color: #ff4757;
+        }
+
+        .modal-footer {
+            padding: 25px;
+            background-color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .cart-total {
+            font-size: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        .cart-total span {
+            color: var(--accent);
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .checkout-btn {
+            background-color: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 15px 35px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkout-btn:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Category Modal */
+        .category-modal .modal-content {
+            max-width: 700px;
+        }
+
+        .category-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            padding: 70px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--accent);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-column p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-light);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 20px;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            background-color: rgba(212, 175, 55, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--success);
+            color: white;
+            padding: 18px 25px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 3000;
+            transform: translateX(150%);
+            transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification i {
+            font-size: 20px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .hero h2 {
+                font-size: 52px;
+            }
+            
+            .section-title h2 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            .hero {
+                height: 500px;
+                margin-bottom: 60px;
+            }
+
+            .hero h2 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .contact-section {
+                padding: 30px;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .search-bar {
+                flex-direction: column;
+                gap: 10px;
+                max-width: 100%;
+            }
+
+            .search-bar input,
+            .search-bar button {
+                width: 100%;
+                border-radius: 50px;
+            }
+
+            .search-bar button {
+                padding: 15px;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .product-grid, .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-wine-glass-alt"></i>
+                <h1>Spiritz Elite</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="shop">Shop</a></li>
+                    <li><a href="#" class="nav-link" data-page="categories">Categories</a></li>
+                    <li><a href="#" class="nav-link" data-page="offers">Offers</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div class="page active" id="home-page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container hero-content">
+                    <h2>Curated Spirits, Delivered to Your Door</h2>
+                    <p>Discover the world's finest liquors with our exclusive collection. Premium quality, rare finds, and personalized service for the discerning connoisseur.</p>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for whiskey, vodka, tequila...">
+                        <button><i class="fas fa-search"></i> Explore</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Categories -->
+            <section class="section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Our Collections</h2>
+                    </div>
+                    <div class="section-subtitle">
+                        Explore our carefully curated selection of premium spirits from around the world.
+                    </div>
+                    <div class="category-grid">
+                        <div class="category-card" data-category="whiskey">
+                            <div class="category-img">
+                                <img src="https://m.media-amazon.com/images/I/71qn1-1kRHL.jpg" alt="Whiskey">
+                            </div>
+                            <div class="category-info">
+                                <h3>Whiskey</h3>
+                                <p>From single malt Scotch to small-batch Bourbon</p>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="vodka">
+                            <div class="category-img">
+                                <img src="https://assets.bonappetit.com/photos/663cdc3709730b874e26baad/master/pass/vodka-taste-test_LEDE_050824_0065_VOG_final.jpg" alt="Vodka">
+                            </div>
+                            <div class="category-info">
+                                <h3>Vodka</h3>
+                                <p>Crystal clear purity with exceptional smoothness</p>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="rum">
+                            <div class="category-img">
+                                <img src=https://images.slurrp.com/prodrich_article/na6x2vxc0j.webp?impolicy=slurrp-20210601&width=880&height=500" alt="Rum">
+                            </div>
+                            <div class="category-info">
+                                <h3>Rum</h3>
+                                <p>Caribbean flavors aged to perfection</p>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="tequila">
+                            <div class="category-img">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/15-09-26-RalfR-WLC-0244.jpg/1200px-15-09-26-RalfR-WLC-0244.jpg" alt="Tequila">
+                            </div>
+                            <div class="category-info">
+                                <h3>Tequila</h3>
+                                <p>100% blue agave from Jalisco, Mexico</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="section featured-section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Featured Selections</h2>
+                    </div>
+                    <div class="section-subtitle">
+                        Our sommelier's choice of exceptional spirits for your collection
+                    </div>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <div class="product-badge">Premium</div>
+                            <div class="product-img">
+                                <img src="https://delhidutyfree.co.in/media/catalog/product/cache/6314a29c03a5d87ec353471da51b7077/2/0/2003032.webp" alt="Johnnie Walker Blue Label">
+                            </div>
+                            <div class="product-info">
+                                <h3>Johnnie Walker Blue Label</h3>
+                                <div class="product-meta">
+                                    <span>Scotch Whiskey</span>
+                                    <span>750ml</span>
+                                </div>
+                                <div class="product-price">$229.99</div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="101" data-name="Johnnie Walker Blue Label" data-price="229.99" data-image="https://delhidutyfree.co.in/media/catalog/product/cache/6314a29c03a5d87ec353471da51b7077/2/0/2003032.webp"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-badge">Limited</div>
+                            <div class="product-img">
+                                <img src="https://tomswinegoa.com/wp-content/uploads/2021/03/GreyGoose.jpg" alt="Grey Goose Vodka">
+                            </div>
+                            <div class="product-info">
+                                <h3>Grey Goose Vodka</h3>
+                                <div class="product-meta">
+                                    <span>French Vodka</span>
+                                    <span>1L</span>
+                                </div>
+                                <div class="product-price">$39.99</div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="102" data-name="Grey Goose Vodka" data-price="39.99" data-image="https://tomswinegoa.com/wp-content/uploads/2021/03/GreyGoose.jpg"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://sa.adanione.com//-/media/Foundation/Adani/Dutyfree/ProductImages/Liquor/Tequila/DonJulio/02O01114/1_02O01114.jpg" alt="Don Julio 1942">
+                            </div>
+                            <div class="product-info">
+                                <h3>Don Julio 1942</h3>
+                                <div class="product-meta">
+                                    <span>Tequila</span>
+                                    <span>750ml</span>
+                                </div>
+                                <div class="product-price">$159.99</div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="103" data-name="Don Julio 1942" data-price="159.99" data-image="https://sa.adanione.com//-/media/Foundation/Adani/Dutyfree/ProductImages/Liquor/Tequila/DonJulio/02O01114/1_02O01114.jpg"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Shop Page -->
+        <div class="page" id="shop-page">
+            <section class="section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Our Premium Selection</h2>
+                    </div>
+                    <div class="section-subtitle">
+                        Browse our extensive collection of fine spirits from around the world
+                    </div>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <div class="product-badge">Best Seller</div>
+                            <div class="product-img">
+                                <img src="https://delhidutyfree.co.in/media/catalog/product/cache/6314a29c03a5d87ec353471da51b7077/2/0/2001829-ab.webp" alt="Johnnie Walker Black Label">
+                            </div>
+                            <div class="product-info">
+                                <h3>Johnnie Walker Black Label</h3>
+                                <div class="product-meta">
+                                    <span>Scotch Whiskey</span>
+                                    <span>750ml</span>
+                                </div>
+                                <div class="product-price">$49.99</div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="201" data-name="Johnnie Walker Black Label" data-price="49.99" data-image="https://delhidutyfree.co.in/media/catalog/product/cache/6314a29c03a5d87ec353471da51b7077/2/0/2001829-ab.webp"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://www.greygoose.com/binaries/content/gallery/greygoose/products/grey-goose-altius/product-card.jpg" alt="Grey Goose Vodka">
+                            </div>
+                            <div class="product-info">
+                                <h3>Grey Goose Vodka</h3>
+                                <div class="product-meta">
+                                    <span>French Vodka</span>
+                                    <span>1L</span>
+                                </div>
+                                <div class="product-price">$39.99</div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="202" data-name="Grey Goose Vodka" data-price="39.99" data-image="https://www.greygoose.com/binaries/content/gallery/greygoose/products/grey-goose-altius/product-card.jpg"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-badge">Premium</div>
+                            <div class="product-img">
+                                <img src="https://grainvine.com/cdn/shop/files/Don_Julio_1942_2025_Edition__1.jpg?v=1734882860&width=1214" alt="Don Julio 1942">
+                            </div>
+                            <div class="product-info">
+                                <h3>Don Julio 1942</h3>
+                                <div class="product-meta">
+                                    <span>Tequila</span>
+                                    <span>750ml</span>
+                                </div>
+                                <div class="product-price">$159.99</div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="203" data-name="Don Julio 1942" data-price="159.99" data-image="https://grainvine.com/cdn/shop/files/Don_Julio_1942_2025_Edition__1.jpg?v=1734882860&width=1214"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images-cdn.ubuy.co.in/66b62573fb6bb50c35779478-bacardi-superior-white-rum-gluten-free.jpg" alt="Bacardi Superior">
+                            </div>
+                            <div class="product-info">
+                                <h3>Bacardi Superior</h3>
+                                <div class="product-meta">
+                                    <span>White Rum</span>
+                                    <span>1L</span>
+                                </div>
+                                <div class="product-price">$24.99</div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="204" data-name="Bacardi Superior" data-price="24.99" data-image="https://images-cdn.ubuy.co.in/66b62573fb6bb50c35779478-bacardi-superior-white-rum-gluten-free.jpg"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-badge">Limited</div>
+                            <div class="product-img">
+                                <img src="https://cdn11.bigcommerce.com/s-e6b77/images/stencil/1280x1280/products/35979/51208/the-macallan-18-year-old-sherry-cask-highland-single-malt-scotch__11378.1724507546.jpg?c=2" alt="Macallan 18">
+                            </div>
+                            <div class="product-info">
+                                <h3>Macallan 18 Year</h3>
+                                <div class="product-meta">
+                                    <span>Single Malt Scotch</span>
+                                    <span>750ml</span>
+                                </div>
+                                <div class="product-price">$349.99</div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="205" data-name="Macallan 18 Year" data-price="349.99" data-image="https://cdn11.bigcommerce.com/s-e6b77/images/stencil/1280x1280/products/35979/51208/the-macallan-18-year-old-sherry-cask-highland-single-malt-scotch__11378.1724507546.jpg?c=2"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://sa.adanione.com/-/media/Foundation/Adani/Dutyfree/ProductImages/Liquor/Tequila/02O01051/02O01051-PATRON-SILVE.jpg" alt="Patron Silver">
+                            </div>
+                            <div class="product-info">
+                                <h3>Patrón Silver</h3>
+                                <div class="product-meta">
+                                    <span>Tequila</span>
+                                    <span>750ml</span>
+                                </div>
+                                <div class="product-price">$49.99</div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="206" data-name="Patrón Silver" data-price="49.99" data-image="https://sa.adanione.com/-/media/Foundation/Adani/Dutyfree/ProductImages/Liquor/Tequila/02O01051/02O01051-PATRON-SILVE.jpg"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Categories Page -->
+        <div class="page" id="categories-page">
+            <section class="section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Browse by Category</h2>
+                    </div>
+                    <div class="section-subtitle">
+                        Explore our premium liquor selection by category
+                    </div>
+                    <div class="category-grid">
+                        <div class="category-card" data-category="whiskey">
+                            <div class="category-img">
+                                <img src="https://m.media-amazon.com/images/I/71qn1-1kRHL.jpg" alt="Whiskey">
+                            </div>
+                            <div class="category-info">
+                                <h3>Whiskey</h3>
+                                <p>From single malt Scotch to small-batch Bourbon</p>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="vodka">
+                            <div class="category-img">
+                                <img src="https://assets.bonappetit.com/photos/663cdc3709730b874e26baad/master/pass/vodka-taste-test_LEDE_050824_0065_VOG_final.jpg" alt="Vodka">
+                            </div>
+                            <div class="category-info">
+                                <h3>Vodka</h3>
+                                <p>Crystal clear purity with exceptional smoothness</p>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="rum">
+                            <div class="category-img">
+                                <img src="https://images.slurrp.com/prodrich_article/na6x2vxc0j.webp?impolicy=slurrp-20210601&width=880&height=500" alt="Rum">
+                            </div>
+                            <div class="category-info">
+                                <h3>Rum</h3>
+                                <p>Caribbean flavors aged to perfection</p>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="tequila">
+                            <div class="category-img">
+                                <img src="https://sfreporter.com/downloads/45943/download/Food-MAIN-taquila.jpg?cb=e040589752f46e81879a49d64eb309c2" alt="Tequila">
+                            </div>
+                            <div class="category-info">
+                                <h3>Tequila</h3>
+                                <p>100% blue agave from Jalisco, Mexico</p>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="gin">
+                            <div class="category-img">
+                                <img src="https://www.livcheers.com/static/content/images/liquor/LCIN03214.webp" alt="Gin">
+                            </div>
+                            <div class="category-info">
+                                <h3>Gin</h3>
+                                <p>Botanical-infused spirits with juniper character</p>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="brandy">
+                            <div class="category-img">
+                                <img src="https://www.newportri.com/gcdn/authoring/2014/12/20/NNDN/ghows-PJ-a39e1dac-5b5d-4235-ba2b-47dccee448fb-5aaffc08.jpeg?width=660&height=371&fit=crop&format=pjpg&auto=webp" alt="Brandy">
+                            </div>
+                            <div class="category-info">
+                                <h3>Brandy</h3>
+                                <p>Distilled wine aged in oak barrels</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Offers Page -->
+        <div class="page" id="offers-page">
+            <section class="section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Special Offers</h2>
+                    </div>
+                    <div class="section-subtitle">
+                        Limited-time discounts on premium spirits
+                    </div>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <div class="product-badge">30% OFF</div>
+                            <div class="product-img">
+                                <img src="https://godutyfree.in/product_image/large/02N01010.jpg" alt="Johnnie Walker Black Label">
+                            </div>
+                            <div class="product-info">
+                                <h3>Johnnie Walker Black Label</h3>
+                                <div class="product-meta">
+                                    <span>Scotch Whiskey</span>
+                                    <span>750ml</span>
+                                </div>
+                                <div class="product-price">
+                                    <span style="text-decoration: line-through; color: var(--text-secondary); font-size: 18px; margin-right: 10px;">$69.99</span>
+                                    $49.99
+                                </div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="301" data-name="Johnnie Walker Black Label" data-price="49.99" data-image="https://godutyfree.in/product_image/large/02N01010.jpg"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-badge">25% OFF</div>
+                            <div class="product-img">
+                                <img src="https://www.livcheers.com/static/content/images/liquor/LCIN00906.webp" alt="Grey Goose Vodka">
+                            </div>
+                            <div class="product-info">
+                                <h3>Grey Goose Vodka</h3>
+                                <div class="product-meta">
+                                    <span>French Vodka</span>
+                                    <span>1L</span>
+                                </div>
+                                <div class="product-price">
+                                    <span style="text-decoration: line-through; color: var(--text-secondary); font-size: 18px; margin-right: 10px;">$52.99</span>
+                                    $39.99
+                                </div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="302" data-name="Grey Goose Vodka" data-price="39.99" data-image="https://www.livcheers.com/static/content/images/liquor/LCIN00906.webp"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-badge">20% OFF</div>
+                            <div class="product-img">
+                                <img src="https://prikeshop.lt/app/uploads/imported-images/don-julio-1942-tequila-635b7dda59aa1.jpg" alt="Don Julio 1942">
+                            </div>
+                            <div class="product-info">
+                                <h3>Don Julio 1942</h3>
+                                <div class="product-meta">
+                                    <span>Tequila</span>
+                                    <span>750ml</span>
+                                </div>
+                                <div class="product-price">
+                                    <span style="text-decoration: line-through; color: var(--text-secondary); font-size: 18px; margin-right: 10px;">$199.99</span>
+                                    $159.99
+                                </div>
+                                <div class="product-actions">
+                                    <button class="add-to-cart" data-id="303" data-name="Don Julio 1942" data-price="159.99" data-image="https://prikeshop.lt/app/uploads/imported-images/don-julio-1942-tequila-635b7dda59aa1.jpg"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                                    <button class="wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div class="page" id="contact-page">
+            <section class="section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Contact Us</h2>
+                    </div>
+                    <div class="section-subtitle">
+                        Get in touch with our concierge team for personalized service
+                    </div>
+                    <div class="contact-section">
+                        <div class="contact-info">
+                            <h3>Spiritz Elite Concierge</h3>
+                            <div class="contact-details">
+                                <div><i class="fas fa-map-marker-alt"></i> 5/19/139 Deokali</div>
+                                <div><i class="fas fa-envelope"></i> durgeshtripathi2460@gmail.com</div>
+                                <div><i class="fas fa-phone"></i> 6307343604</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Category Products Modal -->
+    <div class="modal category-modal" id="categoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="categoryModalTitle">Category Products</h3>
+                <button class="close-modal" id="closeCategoryModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="category-products" id="categoryProducts">
+                    <!-- Products will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Your Cart</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <table class="cart-items">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartItems">
+                        <!-- Cart items will be added here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    Total: <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="checkout-btn"><i class="fas fa-credit-card"></i> Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Product added to cart!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Spiritz Elite</h3>
+                    <p>Premium liquor delivered to your doorstep. Fast, reliable, and with the best selection in town.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="shop">Shop</a></li>
+                        <li><a href="#" class="nav-link" data-page="categories">Categories</a></li>
+                        <li><a href="#" class="nav-link" data-page="offers">Offers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#" data-category="whiskey">Whiskey</a></li>
+                        <li><a href="#" data-category="vodka">Vodka</a></li>
+                        <li><a href="#" data-category="rum">Rum</a></li>
+                        <li><a href="#" data-category="tequila">Tequila</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact Us</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Spiritz Elite. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #ff6b6b;"></i> by Durgesh Tripathi</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Category data
+        const categories = {
+            whiskey: [
+                {
+                    id: "w1",
+                    name: "Johnnie Walker Blue Label",
+                    price: 229.99,
+                    image: "https://onlinealcohol.in/storage/2020/08/Johnnie-Walker-Blue-Label-750ml.jpg",
+                    description: "An exquisite blend of Scotland's rarest and most exceptional whiskies."
+                },
+                {
+                    id: "w2",
+                    name: "Macallan 18 Year",
+                    price: 349.99,
+                    image: "https://www.thewhiskyworld.com/images/products/magic360rotate/13162/_360_01_xl.jpg",
+                    description: "Aged for 18 years in sherry-seasoned oak casks from Jerez, Spain."
+                },
+                {
+                    id: "w3",
+                    name: "Glenfiddich 21 Year",
+                    price: 199.99,
+                    image: "https://whisky.my/cdn-cgi/image/width=1000,height=1000,fit=crop,quality=80,format=auto,onerror=redirect,metadata=none/wp-content/uploads/GLENFIDDICH-21-Year-Old.jpg",
+                    description: "Finished in Caribbean rum casks for a unique and complex flavor."
+                }
+            ],
+            vodka: [
+                {
+                    id: "v1",
+                    name: "Grey Goose Vodka",
+                    price: 39.99,
+                    image: "https://www.greygoose.com/binaries/content/gallery/greygoose/products/grey-goose-altius/product-card.jpg",
+                    description: "French vodka made from fine French wheat and pure spring water."
+                },
+                {
+                    id: "v2",
+                    name: "Belvedere Vodka",
+                    price: 34.99,
+                    image: "https://www.misterchampagne.ch/14421-large_default/belvedere-vodka-pure-altitude-edition-illuminated-40-70-cl.jpg",
+                    description: "Polish vodka made from Dankowskie gold rye and purified water."
+                },
+                {
+                    id: "v3",
+                    name: "Ketel One Vodka",
+                    price: 29.99,
+                    image: "https://platform-ps-files.s3.us-east-2.amazonaws.com/images/origin/medium_ketel_one_original_02_5530a9ea0c.jpg",
+                    description: "Dutch vodka distilled from 100% non-GMO European wheat."
+                }
+            ],
+            rum: [
+                {
+                    id: "r1",
+                    name: "Bacardi Superior",
+                    price: 24.99,
+                    image: "https://d323g1xugy1rkz.cloudfront.net/wp-content/uploads/sites/32/2020/08/14143657/Hero_UK_Bacardi_CartaBlanca-scaled-1.jpg",
+                    description: "The world's most awarded rum with a light, crisp taste."
+                },
+                {
+                    id: "r2",
+                    name: "Havana Club 7 Year",
+                    price: 32.99,
+                    image: "https://d3ogxtlrsa7pz2.cloudfront.net/wp-content/uploads/sites/2/2021/02/03123515/product-image-clasico%403x.jpg",
+                    description: "Aged for 7 years in white oak barrels for a rich, complex flavor."
+                },
+                {
+                    id: "r3",
+                    name: "Mount Gay XO",
+                    price: 49.99,
+                    image: "https://i0.wp.com/www.spiritedsingapore.com/wp-content/uploads/2017/11/mount-gay-xo-cask-strength.jpg",
+                    description: "Barbados rum aged in American whiskey barrels for extra smoothness."
+                }
+            ],
+            tequila: [
+                {
+                    id: "t1",
+                    name: "Don Julio 1942",
+                    price: 159.99,
+                    image: "https://bigtreebottles.com/cdn/shop/files/674545000322.png?v=1731223531",
+                    description: "Aged for a minimum of two and a half years in American white-oak barrels."
+                },
+                {
+                    id: "t2",
+                    name: "Patrón Silver",
+                    price: 49.99,
+                    image: "https://www.bondston.com/files/Fotky_k_popisom_1400x700/Patron-tequila/patron-silver-tequila.jpg",
+                    description: "Unaged tequila with a crisp, clean agave flavor."
+                },
+                {
+                    id: "t3",
+                    name: "Clase Azul Reposado",
+                    price: 129.99,
+                    image: "https://static.livcheers.com/static/content/images/brand-content/clase-azul/photo-3.webp",
+                    description: "Aged for 8 months in oak barrels with a smooth, complex taste."
+                }
+            ]
+        };
+
+        // Cart functionality
+        let cart = [];
+        const cartIcon = document.getElementById('cartIcon');
+        const cartModal = document.getElementById('cartModal');
+        const closeModal = document.getElementById('closeModal');
+        const cartItemsContainer = document.getElementById('cartItems');
+        const cartTotalElement = document.getElementById('cartTotal');
+        const cartCountElement = document.querySelector('.cart-count');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        const categoryModal = document.getElementById('categoryModal');
+        const categoryModalTitle = document.getElementById('categoryModalTitle');
+        const categoryProducts = document.getElementById('categoryProducts');
+        const closeCategoryModal = document.getElementById('closeCategoryModal');
+
+        // Navigation functionality
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.dataset.page + '-page';
+                
+                // Update active nav link
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show selected page
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                    if (page.id === pageId) {
+                        setTimeout(() => {
+                            page.classList.add('active');
+                        }, 10);
+                    }
+                });
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+
+        // Open modal when cart icon is clicked
+        cartIcon.addEventListener('click', () => {
+            cartModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Close modal when X is clicked
+        closeModal.addEventListener('click', () => {
+            cartModal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close category modal
+        closeCategoryModal.addEventListener('click', () => {
+            categoryModal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+            if (e.target === categoryModal) {
+                categoryModal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Add to cart functionality
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('add-to-cart') || e.target.closest('.add-to-cart')) {
+                const button = e.target.classList.contains('add-to-cart') ? e.target : e.target.closest('.add-to-cart');
+                const product = {
+                    id: button.dataset.id,
+                    name: button.dataset.name,
+                    price: parseFloat(button.dataset.price),
+                    image: button.dataset.image,
+                    quantity: 1
+                };
+
+                // Check if product already in cart
+                const existingItem = cart.find(item => item.id === product.id);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push(product);
+                }
+
+                updateCart();
+                showNotification(`${product.name} added to cart`);
+            }
+        });
+
+        // Category click handler
+        document.querySelectorAll('[data-category]').forEach(element => {
+            element.addEventListener('click', (e) => {
+                const category = element.dataset.category;
+                showCategoryProducts(category);
+            });
+        });
+
+        // Show category products in modal
+        function showCategoryProducts(category) {
+            const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
+            categoryModalTitle.textContent = `${categoryName} Collection`;
+            categoryProducts.innerHTML = '';
+
+            if (categories[category]) {
+                categories[category].forEach(product => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card';
+                    productCard.innerHTML = `
+                        <div class="product-img">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <div class="product-meta">
+                                <span>${categoryName}</span>
+                                <span>750ml</span>
+                            </div>
+                            <div class="product-price">$${product.price.toFixed(2)}</div>
+                            <div class="product-actions">
+                                <button class="add-to-cart" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}" data-image="${product.image}"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                                <button class="wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    `;
+                    categoryProducts.appendChild(productCard);
+                });
+            }
+
+            categoryModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Update cart UI
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountElement.textContent = totalItems;
+
+            // Update cart items
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                            <span class="cart-item-name">${item.name}</span>
+                        </div>
+                    </td>
+                    <td>$${item.price.toFixed(2)}</td>
+                    <td>
+                        <div class="quantity-control">
+                            <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                            <input type="text" class="quantity-input" value="${item.quantity}" readonly>
+                            <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                        </div>
+                    </td>
+                    <td>$${itemTotal.toFixed(2)}</td>
+                    <td><span class="remove-item" data-id="${item.id}"><i class="fas fa-trash"></i></span></td>
+                `;
+                cartItemsContainer.appendChild(row);
+            });
+
+            // Update total
+            cartTotalElement.textContent = `$${total.toFixed(2)}`;
+
+            // Add event listeners to quantity buttons
+            document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.target.dataset.id;
+                    const item = cart.find(item => item.id === id);
+                    if (item.quantity > 1) {
+                        item.quantity -= 1;
+                        updateCart();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.target.dataset.id;
+                    const item = cart.find(item => item.id === id);
+                    item.quantity += 1;
+                    updateCart();
+                });
+            });
+
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.target.dataset.id;
+                    cart = cart.filter(item => item.id !== id);
+                    updateCart();
+                    showNotification('Item removed from cart');
+                });
+            });
+        }
+
+        // Show notification
+        function showNotification(message) {
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the app
+        updateCart();
+    </script>
+</body>
+</html>
